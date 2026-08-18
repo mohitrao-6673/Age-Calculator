@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(90deg, #111127, #1f0e25);
+        }
+
+        input {
+            border: none;
+
+            font-size: 18px;
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        .main {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 400px;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            text-align: center;
+            background: #1C2335;
+            border-radius: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .inputdiv {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+
+
+        .inputdiv input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        .inputdiv input {
+            cursor: pointer;
+            background-color: black;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 20px;
+            width: 100%;
+            color: rgb(0, 0, 0);
+            font-weight: bold;
+            background: rgb(89, 0, 255);
+            border: none;
+            font-size: 18px;
+            box-shadow: 0px 0px 15px rgb(89, 0, 255);
+            cursor: pointer;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .outputmain {
+            width: 100%;
+            margin: 0px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .output {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+            background-color: black;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            color: whitesmoke;
+        }
+
+        .output span {
+            color: rgb(89, 0, 255);
+            font-weight: bold;
+            font-size: 34px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Age Calculator</h1>
+
+        <div class="inputdiv">
+            <input type="date" required id="date">
+            <input type="time" required id="time">
+        </div>
+        <button type="submit" onclick="calcage()">Calculate Age</button>
+
+        <div class="outputmain">
+            <div class="output">
+                <label>Years</label>
+                <span type="text" id="year">- -</span>
+            </div>
+            <div class="output">
+                <label>Months</label>
+                <span type="text" id="month">- -</span>
+            </div>
+            <div class="output">
+                <label>Days</label>
+                <span type="text" id="day">- -</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+
+
+<script>
+
+    let calcage = () => {
+
+        let date = document.querySelector("#date").value
+        let time = document.querySelector("#time").value
+
+        let year = document.querySelector("#year")
+        let month = document.querySelector("#month")
+        let day = document.querySelector("#day")
+
+        let currentDate = new Date()
+        let userdate = new Date(date + " " + time)
+
+        let Timediference = (currentDate - userdate)
+
+        let finalseconds = Timediference / 1000
+
+        let years = Math.floor(finalseconds / (86400 * 365.25))
+        let secondsafteryear = finalseconds % (86400 * 365.25)
+
+        let months = Math.floor(secondsafteryear / (86400 * 30))
+        let secondsaftermonth = secondsafteryear % (86400 * 30)
+
+        let days = Math.floor(secondsaftermonth / (86400))
+        let secondsafterday = secondsaftermonth % (86400)
+
+
+
+        year.innerHTML = years
+        month.innerHTML = months
+        day.innerHTML = days
+
+
+    }
+</script>
+
+</html>
